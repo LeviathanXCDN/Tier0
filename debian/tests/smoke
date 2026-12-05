@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+
+binary=${TIER0_DRIFT_BINARY:-/usr/bin/tier0-drift}
+
+"$binary" version | grep -F 'tier0-drift'
+
+status=0
+diff_out=$("$binary" diff \
+    --baseline testdata/tier0-baseline.ldif \
+    --current testdata/tier0-retest.ldif \
+    --events testdata/tier0-events.xml \
+    --since 2026-12-05T10:00:00Z \
+    --until 2026-12-05T10:30:00Z) || status=$?
+if [ "$status" -ne 1 ]; then
+    printf 'Expected diff exit 1, got %s\n' "$status" >&2
+    exit 1
+fi
+printf '%s\n' "$diff_out" | grep -F 'Introduced paths   3'
+printf '%s\n' "$diff_out" | grep -F 'Remediated paths   1'
+printf '%s\n' "$diff_out" | grep -F 'records 9200, 9201'
+
+status=0
+mem_out=$("$binary" audit-membership \
+    --baseline testdata/baseline.ldif \
+    --current testdata/baseline.ldif \
+    --group-sid S-1-5-21-4242-700-1-2200 \
+    --events testdata/security-events.xml \
+    --since 2026-12-05T09:00:00Z \
+    --until 2026-12-05T09:14:00Z) || status=$?
+if [ "$status" -ne 1 ]; then
+    printf 'Expected audit-membership exit 1, got %s\n' "$status" >&2
+    exit 1
+fi
+printf '%s\n' "$mem_out" | grep -Fx 'Added    0'
+printf '%s\n' "$mem_out" | grep -Fx 'Removed  0'
+printf '%s\n' "$mem_out" | grep -F 'records 9100, 9101'
+printf '%s\n' "$mem_out" | grep -F 'record 9104'

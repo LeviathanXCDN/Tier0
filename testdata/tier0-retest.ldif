@@ -1,0 +1,49 @@
+# Synthetic Active Directory Tier-0 posture snapshot for tier0-drift.
+
+dn: DC=drift-demo,DC=example
+objectClass: top
+objectClass: domain
+objectClass: domainDNS
+objectSid:: AQQAAAAAAAUVAAAAkhAAALwCAAABAAAA
+nTSecurityDescriptor:: AQAEgAAAAAAAAAAAAAAAABQAAAAEALAAAwAAAAUAOAAAAQAAAQAAAKr2MREHnNER958AwE/C3NIBBQAAAAAABRUAAACSEAAAvAIAAAEAAABTBAAABQA4AAABAAABAAAAqvYxEQec0RH3nwDAT8Lc0gEFAAAAAAAFFQAAAJIQAAC8AgAAAQAAAFIEAAAFADgAAAEAAAEAAACt9jERB5zREfefAMBPwtzSAQUAAAAAAAUVAAAAkhAAALwCAAABAAAAUgQAAA==
+
+dn: CN=Domain Admins,CN=Users,DC=drift-demo,DC=example
+objectClass: group
+sAMAccountName: Domain Admins
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAAAAIAAA==
+member:
+nTSecurityDescriptor:: AQAEgAAAAAAAAAAAAAAAABQAAAAEAAgAAAAAAA==
+
+dn: CN=AdminSDHolder,CN=System,DC=drift-demo,DC=example
+objectClass: container
+sAMAccountName: AdminSDHolder
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAA0QcAAA==
+nTSecurityDescriptor:: AQAEgAAAAAAAAAAAAAAAABQAAAAEAEAAAQAAAAUAOAAgAAAAAQAAAA/WR1uQYLJAnzcqTeiPMGMBBQAAAAAABRUAAACSEAAAvAIAAAEAAAA0CAAA
+
+dn: CN=IAM-Operators,OU=Groups,DC=drift-demo,DC=example
+objectClass: group
+sAMAccountName: IAM-Operators
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAANAgAAA==
+member: CN=svc-provisioning,OU=ServiceAccounts,DC=drift-demo,DC=example
+nTSecurityDescriptor:: AQAEgAAAAAAAAAAAAAAAABQAAAAEAAgAAAAAAA==
+
+dn: CN=legacy-backup-op,OU=People,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: legacy-backup-op
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAATwQAAA==
+
+dn: CN=svc-provisioning,OU=ServiceAccounts,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: svc-provisioning
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAAUQQAAA==
+memberOf: CN=IAM-Operators,OU=Groups,DC=drift-demo,DC=example
+
+dn: CN=svc-sync,OU=ServiceAccounts,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: svc-sync
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAAUgQAAA==
+
+dn: CN=svc-readonly-monitor,OU=ServiceAccounts,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: svc-readonly-monitor
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAAUwQAAA==

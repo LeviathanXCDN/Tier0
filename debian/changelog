@@ -1,0 +1,10 @@
+tier0-drift (1.0.0-1) unstable; urgency=medium
+
+  * Initial upstream v1.0.0 release.
+  * Offline binary nTSecurityDescriptor DACL and multi-hop Tier-0 graph diffing.
+  * Paired DS-Replication-Get-Changes / Get-Changes-All validation for DCSync.
+  * Strict RFC 2849 LDIF and AD ranged member;range= completeness checks.
+  * Windows Security event XML and Chainsaw JSONL correlation (4728/4729/4732/
+    4733/4756/4757, 5136 directory modifications, 1102/4719 audit markers).
+
+ -- Yeezy <security@leviathanx.org>  Sat, 05 Dec 2026 23:30:00 +0800

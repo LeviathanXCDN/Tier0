@@ -1,0 +1,26 @@
+Source: tier0-drift
+Section: net
+Priority: optional
+Maintainer: Yeezy <security@leviathanx.org>
+Build-Depends: debhelper-compat (= 13),
+ dh-golang,
+ golang-any (>= 2:1.22~)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/LeviathanXCDN/tier0-drift
+Vcs-Git: https://github.com/LeviathanXCDN/tier0-drift.git
+Vcs-Browser: https://github.com/LeviathanXCDN/tier0-drift
+XS-Go-Import-Path: github.com/LeviathanXCDN/tier0-drift
+
+Package: tier0-drift
+Architecture: any
+Depends: ${misc:Depends}
+Static-Built-Using: ${misc:Static-Built-Using}
+Description: offline Active Directory Tier-0 ACL and privilege-path drift analyzer
+ tier0-drift compares before and after Active Directory LDIF snapshots by
+ decoding raw binary nTSecurityDescriptor DACLs, extended-right GUIDs, ranged
+ group memberships, primaryGroupID, and sIDHistory into a directed privilege
+ graph. It isolates newly introduced and remediated multi-hop privilege paths
+ to Tier-0 objects and optionally correlates Windows Security events (4728,
+ 4729, 4732, 4733, 4756, 4757, 5136, 1102, 4719) to surface transient grants
+ reversed between snapshot captures.

@@ -1,0 +1,103 @@
+<Events>
+  <!-- Synthetic Security events modeled on Microsoft Event XML. -->
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Eventlog"/>
+      <EventID>1102</EventID>
+      <TimeCreated SystemTime="2026-12-05T09:12:00.0000000Z"/>
+      <EventRecordID>9104</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DC01.drift-demo.example</Computer>
+    </System>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4729</EventID>
+      <TimeCreated SystemTime="2026-12-05T09:07:00.0000000Z"/>
+      <EventRecordID>9101</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DC01.drift-demo.example</Computer>
+    </System>
+    <EventData>
+      <Data Name="MemberSid">S-1-5-21-4242-700-1-1104</Data>
+      <Data Name="TargetSid">S-1-5-21-4242-700-1-2200</Data>
+      <Data Name="SubjectUserSid">S-1-5-21-4242-700-1-1100</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4728</EventID>
+      <TimeCreated SystemTime="2026-12-05T09:03:00.0000000Z"/>
+      <EventRecordID>9100</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DC01.drift-demo.example</Computer>
+    </System>
+    <EventData>
+      <Data Name="MemberSid">S-1-5-21-4242-700-1-1104</Data>
+      <Data Name="TargetSid">S-1-5-21-4242-700-1-2200</Data>
+      <Data Name="SubjectUserSid">S-1-5-21-4242-700-1-1100</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4728</EventID>
+      <TimeCreated SystemTime="2026-12-05T09:08:00.0000000Z"/>
+      <EventRecordID>9102</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DC01.drift-demo.example</Computer>
+    </System>
+    <EventData>
+      <Data Name="MemberSid">S-1-5-21-4242-700-1-1102</Data>
+      <Data Name="TargetSid">S-1-5-21-4242-700-1-2200</Data>
+      <Data Name="SubjectUserSid">S-1-5-21-4242-700-1-1100</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4728</EventID>
+      <TimeCreated SystemTime="2026-12-05T09:09:00.0000000Z"/>
+      <EventRecordID>9103</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DC01.drift-demo.example</Computer>
+    </System>
+    <EventData>
+      <Data Name="MemberSid">S-1-5-21-4242-700-1-1103</Data>
+      <Data Name="TargetSid">S-1-5-21-4242-700-1-2201</Data>
+      <Data Name="SubjectUserSid">S-1-5-21-4242-700-1-1100</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4728</EventID>
+      <TimeCreated SystemTime="2026-12-05T09:03:00.0000000Z"/>
+      <EventRecordID>9100</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DC01.drift-demo.example</Computer>
+    </System>
+    <EventData>
+      <Data Name="MemberSid">S-1-5-21-4242-700-1-1104</Data>
+      <Data Name="TargetSid">S-1-5-21-4242-700-1-2200</Data>
+      <Data Name="SubjectUserSid">S-1-5-21-4242-700-1-1100</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4728</EventID>
+      <TimeCreated SystemTime="2026-12-05T09:15:00.0000000Z"/>
+      <EventRecordID>9105</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>DC01.drift-demo.example</Computer>
+    </System>
+    <EventData>
+      <Data Name="MemberSid">S-1-5-21-4242-700-1-1103</Data>
+      <Data Name="TargetSid">S-1-5-21-4242-700-1-2200</Data>
+      <Data Name="SubjectUserSid">S-1-5-21-4242-700-1-1100</Data>
+    </EventData>
+  </Event>
+</Events>

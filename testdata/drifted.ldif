@@ -1,0 +1,40 @@
+# Synthetic directory export for the direct membership audit.
+
+dn: CN=Directory Review,OU=Groups,DC=drift-demo,DC=example
+objectClass: group
+sAMAccountName: Directory Review
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAAmAgAAA==
+member: CN=existing-reviewer,OU=People,DC=drift-demo,DC=example
+member: CN=incoming-reviewer,OU=People,DC=drift-demo,DC=example
+nTSecurityDescriptor:: AQAEgAAAAAAAAAAAAAAAABQAAAACAAgAAAAAAA==
+
+dn: CN=Documentation Readers,OU=Groups,DC=drift-demo,DC=example
+objectClass: group
+sAMAccountName: Documentation Readers
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAAmQgAAA==
+nTSecurityDescriptor:: AQAEgAAAAAAAAAAAAAAAABQAAAACAAgAAAAAAA==
+
+dn: CN=existing-reviewer,OU=People,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: existing-reviewer-renamed
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAATAQAAA==
+memberOf: CN=Directory Review,OU=Groups,DC=drift-demo,DC=example
+
+dn: CN=departing-reviewer,OU=People,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: departing-reviewer
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAATQQAAA==
+
+dn: CN=incoming-reviewer,OU=People,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: incoming-reviewer
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwC
+ AAABAAAATgQAAA==
+memberOf: CN=Directory Review,OU=Groups,DC=drift-demo,DC=example
+memberOf: CN=Directory Review,OU=Groups,DC=drift-demo,DC=example
+
+dn: CN=docs-helper,OU=People,DC=drift-demo,DC=example
+objectClass: user
+sAMAccountName: docs-helper
+objectSid:: AQUAAAAAAAUVAAAAkhAAALwCAAABAAAATwQAAA==
+memberOf: CN=Documentation Readers,OU=Groups,DC=drift-demo,DC=example

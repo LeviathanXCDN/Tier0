@@ -1,0 +1,119 @@
+.TH TIER0\-DRIFT 1 "December 2026" "tier0-drift 1.0.0" "User Commands"
+.SH NAME
+tier0\-drift \- offline Active Directory Tier\-0 ACL and privilege\-path drift analyzer
+.SH SYNOPSIS
+.B tier0\-drift diff
+.BR \-\-baseline " " \fIFILE\fR
+.BR \-\-current " " \fIFILE\fR
+.RI [ options ]
+.br
+.B tier0\-drift audit\-membership
+.BR \-\-baseline " " \fIFILE\fR
+.BR \-\-current " " \fIFILE\fR
+.BR \-\-group\-sid " " \fISID\fR
+.RI [ options ]
+.br
+.B tier0\-drift version
+.SH DESCRIPTION
+.B tier0\-drift
+compares two offline Active Directory LDIF snapshots to identify newly
+introduced and remediated privilege paths to Tier\-0 directory objects during
+security assessments, purple\-team exercises, and remediation retests.
+.PP
+It decodes raw MS\-DTYP self\-relative binary
+.B nTSecurityDescriptor
+DACLs, object\-specific extended\-right and property\-write GUIDs, forward
+ranged
+.B member;range=
+attributes,
+.B memberOf
+backlinks,
+.B primaryGroupID
+RIDs, and
+.B sIDHistory
+values without connecting to a directory or requiring external dependencies.
+.PP
+When supplied with Windows Security event exports (UTF\-8 Event XML or Chainsaw
+JSONL), it correlates snapshot deltas with group change events (4728, 4729,
+4732, 4733, 4756, 4757), Directory Service modification events (5136), and
+audit log clear or policy markers (1102, 4719) to detect transient grants
+added and reversed between captures.
+.SH SUBCOMMANDS
+.TP
+.B diff
+Build directed privilege graphs from two LDIF snapshots and report introduced
+and remediated shortest paths to Tier\-0 objects (Domain root, AdminSDHolder,
+RIDs 500/502/512/516/518/519/521/526/527, built\-in privileged groups
+S\-1\-5\-32\-544/548/549/550/551, plus any custom
+.B \-\-tier0\-sid
+values).
+.TP
+.B audit\-membership
+Audit direct membership additions, removals, ranged\-attribute completeness,
+and Security event correlation for a single group SID.
+.TP
+.B version
+Print the program version and exit.
+.SH OPTIONS
+.TP
+.BR \-\-baseline " " \fIFILE\fR
+Baseline LDIF snapshot path.
+.TP
+.BR \-\-current " " \fIFILE\fR
+Current or retest LDIF snapshot path.
+.TP
+.BR \-\-max\-depth " " \fIN\fR
+Maximum BFS hop depth for
+.B diff
+(1..12, default 5).
+.TP
+.BR \-\-tier0\-sid " " \fISID\fR
+Classify an additional SID as Tier\-0 in
+.B diff
+(repeatable).
+.TP
+.BR \-\-group\-sid " " \fISID\fR
+Target group SID for
+.BR audit\-membership .
+.TP
+.BR \-\-source " " member|memberof
+Membership resolution mode for
+.B audit\-membership
+(default
+.BR member ).
+.TP
+.BR \-\-events " " \fIFILE\fR
+Optional Windows Security event export (XML or Chainsaw JSONL).
+.TP
+.BR \-\-events\-format " " xml|chainsaw\-jsonl
+Event export format (default
+.BR xml ).
+.TP
+.BR \-\-computer " " \fINAME\fR
+Restrict Security events to one source computer hostname (required when
+auditing built\-in S\-1\-5\-32\-* group SIDs with events).
+.TP
+.BR \-\-since " " \fITIME\fR
+Exclusive start of the event capture window in RFC 3339 format.
+.TP
+.BR \-\-until " " \fITIME\fR
+Inclusive end of the event capture window in RFC 3339 format.
+.TP
+.BR \-\-format " " text|json
+Output format (default
+.BR text ).
+.SH EXIT STATUS
+.TP
+.B 0
+Completed; no introduced Tier\-0 paths, membership changes, or relevant event markers.
+.TP
+.B 1
+One or more introduced paths, membership changes, or relevant Security event findings.
+.TP
+.B 2
+Input file, LDIF/DACL parsing, incomplete range, or report error.
+.TP
+.B 3
+Invalid command\-line arguments.
+.SH AUTHOR
+Yeezy <security@leviathanx.org>
