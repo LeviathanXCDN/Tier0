@@ -1,4 +1,20 @@
-# tier0-drift
+# Tier0-drift
+# BUT IS IT GOOD ENOUGH ?
+## No nothing is ever good enough but Tier0 the point my first full AD fully in golang cuz well i find it quite efficient tier0 get the joke cuz its my first tool I am going to submit to offsec and tier0 is ah nvm lol listen to this track ##
+# Its 3am anyways gn
+<p align="center">
+  <a href="https://music.youtube.com/watch?v=kToCuYfkGI4&list=RDAMVMkToCuYfkGI4">
+    <img
+      src="assets/spinning-vinyl.gif"
+      alt="Spinning vinyl record — listen to “Cool Cat” by Queen"
+      width="150"
+    >
+  </a>
+  <br>
+  <a href="https://music.youtube.com/watch?v=kToCuYfkGI4&list=RDAMVMkToCuYfkGI4">
+    ▶ Listen to “Cool Cat” by Queen on YouTube Music
+  </a>
+</p>
 
 **Offline Active Directory Tier-0 ACL, privilege-path, and Security event drift analyzer for security assessments, purple-team verification, and remediation retests.**
 
